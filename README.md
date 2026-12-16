@@ -1,63 +1,37 @@
-# Mockup Studio · 시안·목업 자동화
+# Mockup Studio
 
-브랜드 톤과 채널 사이즈를 **한 번만 저장**해 두면, 시안/목업 이미지 작업의 반복 단계를 자동으로 처리합니다.
+브랜드명과 내용만 입력하면 브랜드 톤을 자동 조사해, 제안서·SNS·광고·옥외·목업 어디에나 쓸 수 있는 **이미지 생성 프롬프트(A/B/C 3안)** 를 만들어 주는 도구입니다. 서버 없이 브라우저에서만 동작합니다(GitHub Pages).
 
-| 단계 | 누가 | 내용 |
-|---|---|---|
-| 1. 브리프 | 사람 | 브랜드 · 채널 · 주제 선택 |
-| 2. 프롬프트·레퍼런스 | **자동** | 브랜드 톤/팔레트/채널 구도 규칙으로 프롬프트 조립, 레퍼런스 자동 선택 |
-| 3. 이미지 생성 | 사람 | 회사 승인 계정의 제미나이 웹에서 생성 (추가 비용 없음) |
-| 4. 사이즈 맞춤·저장 | **자동** | 채널 규격(X 16:9, 릴스 9:16, 장표 16:9 …)으로 자동 크롭·저장, 소요 시간 기록 |
+## 쓰는 법
+1. 브랜드명 입력 → 위키백과에서 업종·로고 색상을 자동으로 찾습니다. (끄기 가능)
+2. 내용 입력 (장표·소재가 여러 개면 빈 줄로 구분)
+3. 용도 선택 → 사이즈·구도·헤드카피 여백이 자동 적용됩니다. (직접 W×H도 가능)
+4. 프롬프트 복사 → 회사 승인 계정의 제미나이에서 이미지 생성
+5. 내려받은 이미지를 끌어다 놓으면 용도 사이즈로 맞춰 저장
 
-- 서버가 없습니다. 모든 처리는 **브라우저 안에서만** 이뤄지며 입력/이미지는 어디에도 전송되지 않습니다.
-- ⏱ **측정 리포트**: 기존 방식(Before)과 이 도구(After)의 시간을 같은 화면에서 재고 평균·단축률을 계산합니다.
+위키백과에 없는 브랜드는 "AI로 더 정확히"로 승인된 AI(제미나이·Claude)의 웹 검색 결과를 붙여넣어 반영합니다.
 
-## 내 PC에서 쓰기
+## 무엇이 자동인가 / 무엇이 사람 몫인가
+| 자동 | 사람 |
+|---|---|
+| 문구 → 연출 소품·구도 번역(규칙 35종), 분위기·스타일 추천 | 최종 이미지 선택, 브랜드 가이드 위반 확인 |
+| 용도별 사이즈·안전영역·여백 규칙 | 이미지 속 글자 깨짐·로고 왜곡 확인 |
+| 위키백과 기반 업종·로고 색상 추정 | 추정이 틀렸는지 확인(화면에서 수정 가능) |
 
-```powershell
-시안자동화_실행.bat        # 더블클릭 (Python 필요: py)
+## 실행
+- 온라인: GitHub Pages 주소로 접속
+- 로컬: `시안자동화_실행.bat` 더블클릭 (Python 필요) 또는 `py -m http.server 8765 --directory docs`
+- 터미널/Claude Code: `node tools/prompt.js --list`, `node tools/prompt.js --brand 스타벅스 --use p_cover --content "봄 신메뉴 런칭"`, 슬래시 명령 `/mockup`
+
+## 구성
 ```
-
-`brands/*.json` 과 `references/<브랜드>/` 이미지가 자동으로 화면에 반영됩니다(내 PC 안에서만).
-
-## 폴더 구조
-
+docs/        웹앱(index.html, app.js, engine.js, app.css) — Pages 배포 대상
+tools/       prompt.js(CLI), capture.py(화면 캡처)
 ```
-docs/            ← 웹앱(GitHub Pages 배포 대상). index.html, app.js, app.css
-  data/          ← channels.json(채널 규격), brands.json(공개 예시 브랜드)
-  local/         ← (자동 생성, 깃허브 제외) 내 PC 전용 브랜드·레퍼런스
-brands/          ← 브랜드 프리셋(JSON). "public": true 인 것만 배포 데이터에 포함
-references/      ← 레퍼런스 이미지 (깃허브 제외)
-tools/           ← sync_local.py(데이터 동기화), capture.py(화면 캡처)
-mockup.py        ← 같은 로직의 명령줄 버전 (/mockup 슬래시 명령에서 사용)
-```
+`engine.js`는 브라우저·Node 공용이라 웹과 CLI의 결과가 같습니다.
 
-## 새 브랜드 추가
-
-`brands/<이름>.json` (톤·팔레트·스타일·피할 것)을 만들고 `references/<이름>/` 에 레퍼런스 이미지를 넣으면 끝입니다.
-JSON 형식은 [brands/demo-cafe.json](brands/demo-cafe.json) 을 참고하세요.
-배포된 사이트에서는 화면 우측 상단 **＋ 브랜드 불러오기**로 JSON과 이미지를 함께 선택하면 **그 브라우저에만** 저장됩니다.
-
-## GitHub Pages 배포
-
-> ⚠️ **고객·광고주 자료는 올리지 않습니다.** `.gitignore` 가 `references/`, `outputs/`, `captures/`, `docs/local/`, `brands/`(데모 제외)를 막아 둡니다.
-> 무료 개인 계정의 GitHub Pages 는 **공개(Public) 저장소**만 지원하므로, 이 저장소에는 가상의 데모 브랜드만 들어갑니다.
-
-```powershell
-cd 이_폴더
-git init -b main
-git add .
-git status                       # references/, outputs/, captures/, docs/local/, 신세계몰.json 이 보이면 안 됩니다
-git commit -m "Mockup Studio"
-git remote add origin https://github.com/<내계정>/<저장소이름>.git
-git push -u origin main
-```
-
-저장소 **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `/docs` → Save**
-→ 1~2분 뒤 `https://<내계정>.github.io/<저장소이름>/` 에서 열립니다.
-
-## 보안 원칙
-
-- API Key를 사용하지 않습니다. (제미나이 웹은 사용자가 직접 로그인한 회사 승인 계정으로 사용)
-- 외부 AI에 올리는 레퍼런스는 공개된 자료만 사용하고, 공개 전·광고주 비공개 자료는 올리지 않습니다.
-- 회사 업무 자료를 개인 GitHub 에 올리기 전에는 사내 보안 담당자 확인을 받으세요.
+## 보안·데이터 취급
+- 입력한 내용·이미지는 브라우저 밖으로 나가지 않습니다. 외부로 나가는 것은 **브랜드명 검색어뿐**(공개 위키백과)이며 설정에서 끌 수 있습니다.
+- 광고주 비공개 자료·계약·매출·개인정보·API Key는 입력하지 마세요.
+- 이미지 생성은 회사 승인 계정으로만 하세요.
+- 이 저장소는 공개이므로 고객사 자료를 올리지 않습니다.

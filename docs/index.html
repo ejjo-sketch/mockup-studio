@@ -3,73 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mockup Studio · 시안·목업 자동화</title>
-<meta name="description" content="브랜드 톤과 채널 사이즈를 한 번만 저장하면 프롬프트 작성부터 사이즈 맞춤까지 자동으로 처리하는 시안·목업 자동화 도구">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<title>Mockup Studio · 브랜드명만 넣으면 시안 프롬프트가 완성돼요</title>
+<meta name="description" content="브랜드명과 내용만 입력하면 브랜드 톤을 자동 분석해, 제안서·SNS·광고·옥외·목업 어디에나 쓸 수 있는 이미지 프롬프트를 만들어 주는 도구">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%237a1626%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23d4af6a%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
 <header class="top">
-  <div class="brandmark"><span class="logo" aria-hidden="true"></span><div><b>Mockup Studio</b><small>시안·목업 자동화</small></div></div>
-  <nav class="top-actions">
-    <button class="ghost" id="btnMeasure" type="button">⏱ 측정 리포트</button>
-    <label class="ghost filebtn" title="브랜드 프리셋(JSON)과 레퍼런스 이미지를 이 브라우저에만 저장합니다">＋ 브랜드 불러오기<input type="file" id="importFile" accept=".json,image/*" multiple hidden></label>
-  </nav>
+  <div class="brandmark"><span class="logo" aria-hidden="true"></span><div><b>Mockup Studio</b><small>시안·목업 프롬프트 자동화</small></div></div>
+  <nav class="top-actions"><button class="ghost" id="btnMeasure" type="button">⏱ 측정 리포트</button></nav>
 </header>
 
 <main class="layout">
   <aside class="panel brief" id="brief">
-    <div class="panel-head"><span class="num">1</span><div><h2>브리프</h2><p>한 번 정해 두면 계속 재사용합니다</p></div></div>
+    <div class="panel-head"><span class="num">1</span><div><h2>입력</h2><p>브랜드명과 내용만 있으면 돼요</p></div></div>
 
-    <label class="field-label" for="brand">브랜드</label>
-    <div class="select-wrap"><select id="brand"></select></div>
-    <div class="tone" id="tone"></div>
-    <div class="swatches" id="swatches"></div>
+    <label class="field-label" for="brand">브랜드명</label>
+    <input id="brand" type="text" autocomplete="off" placeholder="예) 스타벅스, 올리브영, 우리 회사 이름">
+    <div class="lookup-row"><span id="lookupState" class="lookup-state">입력하면 브랜드 톤을 자동으로 찾아봐요</span>
+      <label class="switch" title="브랜드명만 위키백과로 조회합니다. 내용과 이미지는 전송하지 않아요."><input type="checkbox" id="autoLookup" checked><span>자동 조회</span></label></div>
 
-    <label class="field-label">채널 <em>사이즈가 자동 적용돼요</em></label>
-    <div class="channels" id="channels"></div>
+    <label class="field-label" for="content">내용 <em>장표·소재가 여러 개면 빈 줄로 구분</em></label>
+    <textarea id="content" rows="6" placeholder="예) 봄 신메뉴 딸기 라떼 런칭, 오픈 기념 1+1 쿠폰&#10;&#10;앱으로 주문하면 포인트 2배 적립"></textarea>
+    <div class="examples" id="examples"></div>
 
-    <label class="field-label" for="subject">주제</label>
-    <textarea id="subject" rows="3" placeholder="예) 연말 선물 기획전 — 골드 리본이 둘린 선물 상자와 와인잔"></textarea>
+    <label class="field-label">어디에 쓸 건가요? <em>사이즈·구도가 자동으로 정해져요</em></label>
+    <div id="uses"></div>
 
-    <div class="stepper-row">
-      <label class="field-label" for="n" style="margin:0">후보 개수</label>
-      <div class="stepper"><button type="button" id="nMinus" aria-label="줄이기">−</button><output id="nOut">3</output><button type="button" id="nPlus" aria-label="늘리기">＋</button></div>
-    </div>
+    <label class="field-label">분위기 <em id="moodHint">자동 추천 · 최대 3개</em></label>
+    <div class="moods" id="moods"></div>
 
-    <button class="primary" id="go" type="button">프롬프트 만들기 <span aria-hidden="true">→</span></button>
-    <p class="err" id="err" role="alert"></p>
-    <p class="privacy">🔒 모든 처리는 이 브라우저 안에서만 이뤄지고, 입력한 내용과 이미지는 서버로 전송되지 않습니다.</p>
+    <details class="adv"><summary>세부 설정 (선택)</summary>
+      <div class="adv-grid">
+        <div><label class="field-label sm" for="sizeSel">사이즈</label><select id="sizeSel"></select></div>
+        <div id="customSize" hidden><label class="field-label sm">가로 × 세로(px)</label><div class="two"><input type="number" id="cw" value="1080" min="64" max="8000"><input type="number" id="ch" value="1080" min="64" max="8000"></div></div>
+        <div><label class="field-label sm" for="styleSel">비주얼 스타일</label><select id="styleSel"></select></div>
+        <div><label class="field-label sm" for="indSel">업종</label><select id="indSel"></select></div>
+      </div>
+      <label class="check"><input type="checkbox" id="people"> 사람(얼굴 흐리게) 포함 허용</label>
+      <label class="check"><input type="checkbox" id="refs"> 레퍼런스 이미지를 제미나이에 함께 첨부할 예정</label>
+    </details>
+    <p class="privacy">🔒 입력한 내용과 이미지는 이 브라우저 밖으로 나가지 않아요. 브랜드명만 공개 위키백과 조회에 쓰이고, 끄면 조회하지 않아요.</p>
   </aside>
 
   <section class="work" id="work">
     <div class="empty" id="empty">
       <div class="empty-art" aria-hidden="true"><i></i><i></i><i></i></div>
-      <h3>브리프만 입력하면 나머지는 자동으로</h3>
+      <h3>브랜드명과 내용만 넣으면<br>바로 쓸 수 있는 프롬프트가 나와요</h3>
       <ol class="how">
-        <li><b>프롬프트 조립</b><span>브랜드 톤 · 팔레트 · 채널 구도 규칙이 자동 반영돼요</span></li>
-        <li><b>제미나이에서 생성</b><span>회사 승인 계정의 제미나이 웹에 붙여넣기만 하면 돼요</span></li>
-        <li><b>사이즈 맞춤·저장</b><span>결과를 넣으면 채널 규격으로 맞춰 저장하고 시간을 기록해요</span></li>
+        <li><b>브랜드 톤 자동 분석</b><span>업종·분위기·로고 색상을 찾아 프롬프트에 반영해요</span></li>
+        <li><b>문구를 시각 연출로 번역</b><span>"쿠폰", "신메뉴 런칭" 같은 말을 실제 소품·구도로 바꿔요</span></li>
+        <li><b>용도별 사이즈·여백 규칙 적용</b><span>제안서·SNS·광고·옥외·목업마다 헤드카피 자리까지 계산해요</span></li>
       </ol>
+      <p class="try">아래 예시를 눌러 바로 써 보세요 ↓</p>
+      <div class="examples center" id="examples2"></div>
     </div>
 
     <div id="flow" hidden>
-      <div class="progress" id="progress"><span class="on">1 브리프</span><span id="p2">2 생성</span><span id="p3">3 사이즈 맞춤</span></div>
-
-      <article class="panel" id="secPrompt">
-        <div class="panel-head"><span class="num">2</span><div><h2>제미나이에서 생성</h2><p>복사 → 제미나이에 붙여넣기 → 레퍼런스 첨부</p></div>
-          <div class="head-actions"><button class="primary sm" id="copy" type="button">프롬프트 복사</button><a class="ghost sm" href="https://gemini.google.com/app" target="_blank" rel="noopener">제미나이 열기 ↗</a></div></div>
-        <div class="chips" id="promptChips"></div>
-        <details class="raw"><summary>전체 프롬프트 보기</summary><textarea id="prompt" readonly rows="9"></textarea></details>
-
-        <div class="refs-head"><h3>레퍼런스 <span class="count" id="refCount"></span></h3><p>썸네일을 제미나이 입력창으로 끌어다 놓거나, 클릭해서 저장한 뒤 첨부하세요.</p></div>
-        <div class="refs" id="refs"></div>
-        <p class="note">⚠️ 공개 전 자료·광고주 비공개 자료는 외부 AI에 올리기 전에 꼭 확인하세요.</p>
+      <article class="panel brandcard" id="brandCard" hidden>
+        <div class="bc-top">
+          <div class="bc-logo" id="bcLogo"></div>
+          <div class="bc-info"><div class="bc-name" id="bcName"></div><div class="bc-desc" id="bcDesc"></div><div class="bc-src" id="bcSrc"></div></div>
+          <button class="ghost sm" id="btnResearch" type="button">🔎 AI로 더 정확히</button>
+        </div>
+        <div class="bc-row"><b>브랜드 컬러</b><div class="swatch-edit" id="colorEdit"></div></div>
+        <div class="research" id="researchBox" hidden>
+          <p><b>AI에게 웹 검색을 시키고 결과를 붙여넣으면, 톤·컬러·스타일이 정확하게 반영돼요.</b><br>회사 승인된 제미나이/Claude(웹 검색 가능)에 아래 질문을 붙여넣어 보세요.</p>
+          <div class="row"><button class="primary sm" id="copyResearch" type="button">질문 복사</button><a class="ghost sm" href="https://gemini.google.com/app" target="_blank" rel="noopener">제미나이 ↗</a><a class="ghost sm" href="https://claude.ai/new" target="_blank" rel="noopener">Claude ↗</a></div>
+          <textarea id="researchIn" rows="5" placeholder="AI의 답변을 여기에 붙여넣으세요 (업종 / 대표 컬러 HEX / 톤앤매너 키워드 / 비주얼 스타일 / 피해야 할 것)"></textarea>
+          <div class="row"><button class="primary sm" id="applyResearch" type="button">반영하기</button><button class="ghost sm" id="clearResearch" type="button">반영 취소</button><span class="mini" id="researchMsg"></span></div>
+        </div>
       </article>
 
+      <article class="panel" id="analysis"></article>
+      <div id="slides"></div>
+
       <article class="panel" id="secFit">
-        <div class="panel-head"><span class="num">3</span><div><h2>사이즈 맞춤·저장</h2><p id="fitSub"></p></div></div>
+        <div class="panel-head"><span class="num">2</span><div><h2>제미나이에서 만든 이미지 → 사이즈 맞춤</h2><p id="fitSub"></p></div></div>
         <div class="drop" id="drop" tabindex="0">
           <div class="drop-icon" aria-hidden="true">⬆</div>
           <b>생성된 이미지를 끌어다 놓거나</b>
@@ -77,9 +88,9 @@
           <input type="file" id="file" accept="image/*" multiple hidden>
         </div>
         <div class="queue" id="queue"></div>
-        <div class="fit-actions"><button class="primary" id="fit" type="button" disabled>채널 사이즈로 맞추기</button><button class="ghost" id="clearQ" type="button" hidden>비우기</button></div>
+        <div class="fit-actions"><button class="primary" id="fit" type="button" disabled>선택한 사이즈로 맞추기</button><button class="ghost" id="clearQ" type="button" hidden>비우기</button></div>
         <div class="results" id="results"></div>
-        <div class="result-foot" id="resultFoot" hidden><div class="kpi"><small>준비~완료</small><b id="kElapsed">-</b></div><button class="ghost" id="saveAll" type="button">전체 저장</button></div>
+        <div class="result-foot" id="resultFoot" hidden><div class="kpi"><small>입력~완료</small><b id="kElapsed">-</b></div><button class="ghost" id="saveAll" type="button">전체 저장</button></div>
       </article>
     </div>
   </section>
@@ -89,15 +100,16 @@
   <form method="dialog" class="dlg-head"><h2>측정 리포트</h2><button class="ghost sm">닫기</button></form>
   <p class="dlg-sub">Before(기존 방식)와 After(이 도구)의 시간을 같은 기준으로 비교합니다. 기록은 이 브라우저에만 저장돼요.</p>
   <div class="timer-box">
-    <div><b>기존 방식 시간 재기</b><small>다운로드→업로드→프롬프트 요청→생성까지 평소처럼 하면서 재 보세요.</small></div>
+    <div><b>기존 방식 시간 재기</b><small>평소처럼 프롬프트를 만들고 이미지를 생성·정리하는 데 걸린 시간을 재 보세요.</small></div>
     <div class="timer"><output id="tClock">00:00</output><button class="primary sm" id="tStart" type="button">시작</button><button class="ghost sm" id="tStop" type="button" disabled>종료·기록</button></div>
   </div>
   <div class="kpis" id="kpis"></div>
-  <table class="hist"><thead><tr><th>일시</th><th>구분</th><th>브랜드</th><th>채널</th><th>장수</th><th>소요</th></tr></thead><tbody id="hist"></tbody></table>
+  <table class="hist"><thead><tr><th>일시</th><th>구분</th><th>브랜드</th><th>용도</th><th>장수</th><th>소요</th></tr></thead><tbody id="hist"></tbody></table>
   <div class="dlg-foot"><button class="ghost sm" id="csv" type="button">CSV로 내려받기</button><button class="ghost sm danger" id="wipe" type="button">기록 지우기</button></div>
 </dialog>
 
 <div class="toast" id="toast" role="status"></div>
+<script src="engine.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -153,3 +153,78 @@ dialog::backdrop{background:rgba(20,16,16,.45);backdrop-filter:blur(3px)}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#18181b;color:#fff;padding:11px 18px;border-radius:99px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(max-width:560px){.kpis{grid-template-columns:1fr}.channels{grid-template-columns:repeat(3,1fr)}.head-actions{margin:10px 0 0 40px}.panel-head{flex-wrap:wrap}}
+
+/* ───────── v2: 입력 중심 화면 ───────── */
+input[type=text],input[type=number]{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fcfcfb;transition:.15s}
+input[type=text]:focus,input[type=number]:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.field-label.sm{margin:12px 0 5px;font-size:12px}
+.lookup-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
+.lookup-state{font-size:12.5px;color:var(--mut);min-width:0}
+.lookup-state.ok{color:var(--ok);font-weight:600}.lookup-state.warn{color:#9a6a00}.lookup-state.busy{color:var(--accent)}
+.switch{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);white-space:nowrap;cursor:pointer}
+.switch input{accent-color:var(--accent)}
+.mini{font-size:12px;color:var(--mut)}
+.examples{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.examples.center{justify-content:center}
+.ex{border:1px dashed var(--accent-line);background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:5px 11px;font-size:12px;font-weight:600}
+.ex:hover{background:#fff}
+.ugroup{display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:start;margin-bottom:8px}
+.ugroup>span{font-size:12px;color:var(--mut);font-weight:700;padding-top:7px}
+.uchips,.moods{display:flex;flex-wrap:wrap;gap:6px}
+.uc,.mc{border:1px solid var(--line);background:#fcfcfb;border-radius:10px;padding:7px 11px;font-size:13px;font-weight:600;transition:.12s}
+.uc:hover,.mc:hover{border-color:var(--accent-line)}
+.uc.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 30%,transparent)}
+.mc.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.mc.sug:after{content:"✦";margin-left:5px;font-size:10px}
+.adv{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.adv summary{cursor:pointer;color:var(--mut);font-weight:700;font-size:13px}
+.adv-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 10px}
+.adv-grid select{padding:9px 11px;font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.two input{padding:9px 11px}
+.check{display:flex;align-items:center;gap:8px;font-size:13px;margin:8px 0;color:#34343a}
+.check input{accent-color:var(--accent)}
+.empty .try{margin:22px 0 8px;color:var(--mut);font-size:13px}
+
+/* 브랜드 카드 */
+.brandcard{padding:18px 20px}
+.bc-top{display:flex;gap:14px;align-items:center}
+.bc-logo{flex:none;width:64px;height:64px;border-radius:14px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;overflow:hidden}
+.bc-logo img{max-width:52px;max-height:52px;object-fit:contain}
+.bc-logo span{display:grid;place-items:center;width:100%;height:100%;font-size:26px;font-weight:800}
+.bc-info{flex:1;min-width:0}
+.bc-name{font-size:18px;font-weight:800;letter-spacing:-.02em}
+.bc-desc{font-size:13px;color:#4a4a52;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bc-src{font-size:11.5px;color:var(--mut);margin-top:4px}
+.bc-src a{color:var(--accent)}
+.bc-row{display:flex;align-items:center;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px}
+.swatch-edit{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sw-chip{position:relative;width:34px;height:34px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.sw-chip button{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;border:0;background:#18181b;color:#fff;font-size:11px;line-height:1;opacity:0;transition:.12s}
+.sw-chip:hover button{opacity:1}
+.sw-add{position:relative;width:34px;height:34px;border-radius:10px;border:1.5px dashed var(--accent-line);display:grid;place-items:center;color:var(--accent);font-weight:800;cursor:pointer;overflow:hidden}
+.sw-add input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.research{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fbfaf8;font-size:13px}
+.research p{margin:0 0 10px}
+.research textarea{margin:10px 0;font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* 해석 요약 */
+.an{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:0}
+.an>div{background:#fbfaf8;border:1px solid var(--line);border-radius:12px;padding:10px 13px}
+.an dt{font-size:11.5px;color:var(--mut);font-weight:700;margin-bottom:2px}
+.an dd{margin:0;font-size:13.5px;font-weight:600}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:2px 9px;font-size:12px;font-weight:700;margin:0 4px 3px 0}
+.sws{display:inline-flex;gap:4px;vertical-align:middle;margin-right:6px}
+.sws i{width:18px;height:18px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+
+/* 프롬프트 카드 */
+.slide .panel-head h2 small{font-weight:500;color:var(--mut);font-size:13px;margin-left:6px}
+.tabs{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.tab{display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);background:#fcfcfb;border-radius:12px;padding:8px 14px;min-width:120px;text-align:left}
+.tab b{font-size:13px}.tab span{font-size:11.5px;color:var(--mut)}
+.tab.on{border-color:var(--accent);background:var(--accent-soft)}
+.tab.on b{color:var(--accent)}
+.ptext{font:12.5px/1.65 ui-monospace,Consolas,"Malgun Gothic",monospace;background:#16161a;color:#ebe8e2;border-color:#16161a;min-height:230px}
+.ptext:focus{box-shadow:0 0 0 4px var(--accent-soft)}
+.slide .row{margin-top:10px}
