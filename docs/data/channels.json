@@ -1,0 +1,15 @@
+{
+  "channels": {
+    "x": {"label": "X(트위터) 게시물 이미지", "short": "X", "aspect": "16:9", "size": [1600, 900],
+      "hint": "wide landscape composition, main subject slightly off-center, clean margins so nothing important is cropped"},
+    "reels": {"label": "릴스/숏폼 세로 이미지", "short": "릴스", "aspect": "9:16", "size": [1080, 1920],
+      "hint": "tall vertical composition, keep the main subject in the central safe zone away from the top 250px and bottom 400px UI areas"},
+    "slide": {"label": "제안서·기획안 장표용 이미지", "short": "장표", "aspect": "16:9", "size": [1920, 1080],
+      "hint": "wide landscape composition with calm empty space on one side so slide text can be placed over it"},
+    "square": {"label": "정방형 피드 이미지", "short": "피드", "aspect": "1:1", "size": [1080, 1080],
+      "hint": "balanced centered square composition"},
+    "story": {"label": "스토리 세로 이미지", "short": "스토리", "aspect": "9:16", "size": [1080, 1920],
+      "hint": "tall vertical composition, main subject centered, keep top and bottom edges free of important details"}
+  },
+  "aliases": {"트위터": "x", "엑스": "x", "릴스": "reels", "숏폼": "reels", "장표": "slide", "제안서": "slide", "기획안": "slide", "피드": "square", "정방형": "square", "스토리": "story"}
+}

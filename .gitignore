@@ -1,0 +1,12 @@
+# 고객·광고주 자료는 깃허브에 올리지 않습니다
+references/
+outputs/
+captures/
+docs/local/
+brands/*
+!brands/demo-cafe.json
+__pycache__/
+*.pyc
+
+# 내부 보고용 문서(고객사명·개인정보 포함 가능)
+보고자료/
