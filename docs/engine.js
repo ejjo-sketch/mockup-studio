@@ -135,7 +135,7 @@
     ["보안|안전|신뢰|보호", "보안·신뢰", "a glass shield and a polished lock form with calm blue light", ["trust"], "finance"],
     ["커피|카페|라떼|디저트|베이커리|빵", "커피·디저트", "a coffee cup with gentle steam, coffee beans and a pastry on a ceramic plate", ["warm"], "food"],
     ["딸기|과일|주스|샐러드|신선", "신선 식품", "fresh fruit with water droplets and green leaves", ["energetic", "nature"], "food"],
-    ["뷰티|스킨|화장품|세럼|크림|쿠션|립|메이크업", "뷰티", "cosmetic bottles, a cream texture swatch, water droplets and soft petals", ["premium", "romantic"], "beauty"],
+    ["뷰티|스킨|화장품|세럼|크림|쿠션|립스틱|립밤|메이크업", "뷰티", "cosmetic bottles, a cream texture swatch, water droplets and soft petals", ["premium", "romantic"], "beauty"],
     ["향수|퍼퓸", "향수", "a crystal perfume bottle with light refraction and a soft flare", ["premium", "romantic"], "beauty"],
     ["패션|의류|코트|니트|아우터|신발|슈즈|가방", "패션", "folded knitwear, a structured leather bag and shoes styled on a sculptural set", ["trendy", "premium"], "fashion"],
     ["여행|항공|호텔|리조트|휴양", "여행", "a vintage suitcase, a blank passport, a compass and soft golden-hour light", ["romantic", "nature"], "travel"],

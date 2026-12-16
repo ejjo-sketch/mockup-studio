@@ -228,3 +228,5 @@ input[type=text]:focus,input[type=number]:focus{outline:0;border-color:var(--acc
 .ptext{font:12.5px/1.65 ui-monospace,Consolas,"Malgun Gothic",monospace;background:#16161a;color:#ebe8e2;border-color:#16161a;min-height:230px}
 .ptext:focus{box-shadow:0 0 0 4px var(--accent-soft)}
 .slide .row{margin-top:10px}
+
+.an dd .mini{display:block;margin-top:4px}
